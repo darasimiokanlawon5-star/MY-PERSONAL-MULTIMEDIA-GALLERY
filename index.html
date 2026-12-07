@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MEDIAHUB - Multimedia Website</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>MEDIAHUB</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#videos">Videos</a>
+    <a href="#music">Music</a>
+    <a href="#photos">Photos</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h2>Welcome to MEDIAHUB</h2>
+  <p>Your world of videos, music and pictures.</p>
+  
+<main>
+  <section id="videos">
+    <h2>Video Gallery</h2>
+    <div class="grid">
+      <article class="media-card">
+        <video controls width="100%">
+          <source src="videos/7586488-hd_1920_1080_24fps.mp4" type="video/mp4">
+          Your browser does not support video.
+        </video>
+                  
+        <h3>My First Video</h3>
+      </article>
+      <article class="media-card">
+        <video controls width="100%">
+          <source src="videos/13522087-uhd_3840_2160_24fps.mp4" type="video/mp4">
+        </video>
+        
+<section class="hero" id="home">
+        <h2>This Video is about Coding</h2>
+        </section>
+    </div>
+  </section>
+        <h3>Featured Video</h3>
+      </article>
+ 
+
+  <section id="music">
+    <h2>Music Library</h2>
+    <div class="grid">
+      <article class="media-card">
+        <h3>My Favourite Song</h3>
+        <audio controls>
+          <source src="Nebulite - Summer Time (freetouse.com).mp3" type="audio/mpeg">
+        </audio>
+      </article>
+      <article class="media-card">
+        <h3>Second Track</h3>
+        <audio controls>
+          <source src="Limujii - Sweet Talks (freetouse.com).mp3" type="audio/mpeg">
+        </audio>
+      </article>
+      
+<section class="hero" id="home">
+        <h2>This Song is about Summer time</h2>
+        </section>
+    </div>
+
+  </section>
+
+  <section id="photos">
+    <h2>Photo Gallery</h2>
+    <div class="grid">
+      <article class="media-card">
+        <img src="C:\Users\Okesanjo Students\Desktop\MY PERSONAL MULTIMEDIA GALLERY\videos\image\download (2).jpg" alt="Gallery photo">
+        <h3>Photo One</h3>
+      </article>
+      <article class="media-card">
+        <img src="C:\Users\Okesanjo Students\Desktop\MY PERSONAL MULTIMEDIA GALLERY\videos\image\images (6).jpg" alt="Gallery photo">
+        <h3>Photo Two</h3>
+      </article>
+    </div>
+  </section>
+
+  <section id="upload">
+    <h2>Upload Media</h2>
+    <p>Select an image, audio or video file to preview it.</p>
+    <input type="file" id="mediaUpload"
+      accept="image/*,audio/*,video/*">
+    <div id="preview"></div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 MEDIAHUB. All rights reserved.</p>
+</footer>
+
+<script>
+
+
+
+const search = document.getElementById("search");
+const upload = document.getElementById("mediaUpload");
+const preview = document.getElementById("preview");
+
+// Search through media cards
+search.addEventListener("input", function () {
+  const value = search.value.toLowerCase();
+
+  document.querySelectorAll(".media-card").forEach(card => {
+    const matches = card.textContent.toLowerCase()
+      .includes(value);
+
+    card.style.display = matches ? "" : "none";
+  });
+});
+
+// Preview selected media
+let currentURL = null;
+
+upload.addEventListener("change", function () {
+  const file = upload.files[0];
+
+  preview.replaceChildren();
+
+  if (!file) return;
+
+  if (currentURL) {
+    URL.revokeObjectURL(currentURL);
+  }
+
+  currentURL = URL.createObjectURL(file);
+
+  let element;
+
+  if (file.type.startsWith("image/")) {
+    element = document.createElement("img");
+    element.alt = "Selected image preview";
+  } else if (file.type.startsWith("video/")) {
+    element = document.createElement("video");
+    element.controls = true;
+  } else if (file.type.startsWith("audio/")) {
+    element = document.createElement("audio");
+    element.controls = true;
+  } else {
+    preview.textContent = "Unsupported file type.";
+    return;
+  }
+
+  element.src = currentURL;
+  preview.appendChild(element);
+});
+</script>
